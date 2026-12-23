@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dapur Raya · semua dapur katering dalam satu layar</title>
+<meta name="description" content="Demo konsep untuk perusahaan katering dengan banyak dapur: pengiriman, keamanan pangan, insiden dan biaya per porsi dalam satu layar.">
+<meta property="og:title" content="Dapur Raya: semua dapur katering dalam satu layar">
+<meta property="og:description" content="Tahu dapur mana yang bermasalah sebelum pelanggan menelepon. Demo konsep dengan data fiktif.">
+<meta property="og:image" content="https://yonaa.github.io/dapur-raya/img/peta-dark.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 15h22a11 11 0 0 1-22 0zM10 11c0-3 3-3 3-6M16 11c0-3 3-3 3-6' fill='none' stroke='%2353a6a2' stroke-width='2.5'/%3E%3C/svg%3E">
+<script>if(location.hash.length>1)location.replace('demo/'+location.hash)</script>
+<style>
+/* @@FONTS@@ */
+:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--line:#292929;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#53a6a2;--asoft:rgba(83,166,162,.2)}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--line:#e5e5e5;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#2b7b77;--asoft:rgba(83,166,162,.18)}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--canvas);color:var(--text);font:400 17px/1.6 'Libre Franklin',sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--strong)}
+.logo i{width:24px;height:24px;border:2.5px solid var(--accent);border-radius:50%}
+h1,h2,h3{color:var(--strong);line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(34px,5.6vw,60px);font-weight:700;letter-spacing:-.02em;max-width:17ch}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;letter-spacing:-.01em;max-width:24ch}
+h3{font-size:19px;font-weight:600}
+.lead{font-size:clamp(18px,2vw,21px);max-width:56ch;margin-top:20px}
+.m{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--accent);border-radius:10px;color:var(--accent);font-weight:600;font-size:16px;text-decoration:none}
+.btn:hover{background:var(--asoft)}
+.btn.s{min-height:44px;padding:0 18px;font-size:15px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.w.hero{padding-top:clamp(40px,7vw,88px)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:30px}
+img{display:block;width:100%;height:auto;border-radius:15px;border:1px solid var(--line)}
+.hero img{margin-top:clamp(36px,5vw,60px)}
+section.w{padding-top:clamp(72px,10vw,128px)}
+.f{display:grid;grid-template-columns:5fr 8fr;gap:24px 52px;align-items:center;margin-top:clamp(40px,6vw,72px)}
+.f h3{font-size:24px}.f p{margin-top:12px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.c{background:var(--surface);border-radius:15px;padding:24px}.c p{margin-top:8px;font-size:16px}
+ol.g{list-style:none;padding:0;counter-reset:n}ol .c{counter-increment:n}ol .c::before{content:counter(n);color:var(--accent);font-weight:700;font-size:22px}
+.end{background:var(--surface);border-radius:15px;padding:clamp(28px,5vw,56px);margin-top:clamp(72px,10vw,128px)}
+.end p{max-width:60ch;margin-top:14px}
+footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
+@media(max-width:800px){.f,.g{grid-template-columns:1fr}.f{gap:20px}.hero .btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="w"><span class="logo"><i></i>Dapur Raya</span><a class="btn s" href="demo/">Buka demo</a></div></header>
+<main>
+<div class="w hero">
+  <h1>Tahu dapur mana yang bermasalah sebelum pelanggan menelepon</h1>
+  <p class="lead">Untuk perusahaan katering dengan banyak dapur. Pengiriman, keamanan pangan, keluhan, dan biaya per porsi terkumpul di satu layar.</p>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar.</span></div>
+  <picture><source srcset="img/peta-light.webp" media="(prefers-color-scheme:light)"><img src="img/peta-dark.webp" width="1984" height="1312" alt="Halaman ringkasan: angka utama hari ini, peta dapur menurut status, dan daftar dapur yang perlu perhatian"></picture>
+</div>
+<section class="w">
+  <h2>Tiga hal yang biasanya terlambat diketahui</h2>
+  <div class="f"><div><h3>Makanan datang terlambat atau dingin</h3><p>Setiap perjalanan dibandingkan dengan batas jam tiba dan suhu aman. Yang bermasalah tampil lebih dulu, jadi tim bisa menghubungi klien sebelum jam makan.</p></div>
+    <picture><source srcset="img/kirim-light.webp" media="(prefers-color-scheme:light)"><img src="img/kirim-dark.webp" width="1984" height="1100" loading="lazy" alt="Halaman pengiriman: garis waktu tiap perjalanan dengan batas tiba 11:30 dan suhu saat tiba"></picture></div>
+  <div class="f"><div><h3>Keluhan berhenti di grup chat</h3><p>Setiap laporan punya tingkat, status, dan catatan tindakan. Terlihat jelas mana yang belum ditangani, di dapur mana, dan untuk klien siapa.</p></div>
+    <picture><source srcset="img/insiden-light.webp" media="(prefers-color-scheme:light)"><img src="img/insiden-dark.webp" width="1984" height="1100" loading="lazy" alt="Halaman insiden: daftar laporan dengan tingkat, status, lokasi, dan tanggal"></picture></div>
+  <div class="f"><div><h3>Margin baru terlihat di akhir bulan</h3><p>Biaya per porsi dan margin kotor dihitung per hari dan per dapur. Dapur yang mendekati batas biaya bisa dibahas pekan ini juga.</p></div>
+    <picture><source srcset="img/biaya-light.webp" media="(prefers-color-scheme:light)"><img src="img/biaya-dark.webp" width="1984" height="1100" loading="lazy" alt="Halaman keuangan: biaya per porsi, margin kotor, dan realisasi anggaran tiap dapur"></picture></div>
+</section>
+<section class="w">
+  <h2>Setiap orang melihat bagiannya</h2>
+  <div class="g"><div class="c"><h3>Direktur operasional</h3><p>Semua area dan dapur, dan mana yang perlu dibahas hari ini.</p></div>
+  <div class="c"><h3>Manajer area dan keuangan</h3><p>Dapur di areanya, laporan yang perlu diperiksa, dan biayanya.</p></div>
+  <div class="c"><h3>Kepala dapur dan tim</h3><p>Produksi, uji mutu, pengiriman, dan pesanan bahan di dapurnya sendiri.</p></div></div>
+</section>
+<section class="w">
+  <h2>Coba ini di demo</h2>
+  <ol class="g"><li class="c"><h3>Ketuk satu area di peta</h3><p>Klien dan rute kirim hari ini muncul. Garis merah berarti terlambat atau dingin.</p></li>
+  <li class="c"><h3>Kembali ke Semua area, buka Insiden, lalu tangani satu</h3><p>Tulis catatan tindakan, lalu buka lagi laporannya. Riwayatnya bertambah.</p></li>
+  <li class="c"><h3>Ganti peran di kanan atas</h3><p>Lihat bagaimana tampilan dan tombolnya berubah untuk kepala dapur.</p></li></ol>
+</section>
+<div class="w"><div class="end"><h2>Cocok untuk dapur Anda?</h2>
+  <p>Ini demo konsep. Data, area, peran, dan batasnya bisa disesuaikan dengan cara kerja perusahaan Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.</p>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
+</main>
+<footer><div class="w">Perusahaan, orang, klien, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+</body>
+</html>
