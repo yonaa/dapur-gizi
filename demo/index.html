@@ -151,6 +151,7 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 .search{min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);font-size:16px;width:260px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:600px){table{font-size:13px}.stk thead{display:none}.stk tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line2)}.stk td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stk td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font-size:12px}.stk td:empty{display:none}}
+div.kpi{cursor:default}
 /* required styles */
 
 .leaflet-pane,
@@ -815,7 +816,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 /* Dapur Raya additions */
 .dsk{}@media(max-width:760px){.dsk{display:none!important}}
 #top{gap:10px}.sp{flex:1}
-.dd .who{display:flex;flex-direction:column;text-align:left;line-height:1.2}.dd .who small{color:var(--muted);font-size:11px}
+.dd .who{display:flex;flex-direction:column;text-align:left;line-height:1.2}.dd .who small{color:var(--muted);font-size:12px}
 @media(max-width:760px){.dd .who small{display:none}.dd .who b{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .subbar{position:sticky;top:0;z-index:20;background:var(--canvas);border-bottom:1px solid var(--line);padding:8px max(16px,calc((100vw - 1190px)/2)) 0}
 .crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px}.crumb .lk{font-weight:700}.crumb .lk:disabled{color:var(--text);cursor:default;text-decoration:none}
@@ -823,7 +824,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .tabs2{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:6px}
 .tabs2 a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;color:var(--muted);font-weight:700;text-decoration:none;border-bottom:2px solid transparent}
 .tabs2 a:hover{color:var(--text)}.tabs2 a.on{color:var(--accent);border-color:var(--accent)}
-.cnt{font:600 11px 'Libre Franklin',sans-serif;padding:1px 6px;border-radius:10px;background:var(--asoft);color:var(--accent)}
+.cnt{font:600 12px 'Libre Franklin',sans-serif;padding:1px 6px;border-radius:10px;background:var(--asoft);color:var(--accent)}
 .title h1{font-size:28px}@media(max-width:760px){.title h1{font-size:22px}}
 .search{width:min(260px,100%)}
 .badge .bi{color:var(--c);font-weight:800;margin-right:2px}
@@ -863,7 +864,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .dv li>span:last-child{text-align:right}
 /* delivery gantt */
 .gantt{display:flex;flex-direction:column;gap:4px;max-height:520px;overflow:auto}
-.gx{position:relative;height:18px;margin-left:calc(36% + 10px);margin-right:110px}.gx span{position:absolute;transform:translateX(-50%);font:11px 'Libre Franklin',sans-serif;color:var(--muted)}
+.gx{position:relative;height:18px;margin-left:calc(36% + 10px);margin-right:110px}.gx span{position:absolute;transform:translateX(-50%);font:12px 'Libre Franklin',sans-serif;color:var(--muted)}
 .gr{display:grid;grid-template-columns:36% 1fr 100px;gap:10px;align-items:center;min-height:34px;border-bottom:1px solid var(--line)}
 .gl{display:flex;flex-direction:column;min-width:0;font-size:13px}.gl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gl .lk{text-align:left}
 .gt{position:relative;height:14px;background:var(--nsoft);border-radius:7px}.gt .trip{position:absolute;top:2px;height:10px;border-radius:5px;background:var(--h-green)}.gt .trip.late{background:var(--h-red)}
@@ -884,8 +885,10 @@ textarea{width:100%;box-sizing:border-box;font:inherit;background:var(--canvas);
 }
 .kpi .delta{display:inline-block;width:auto}.kpi .x{display:block}
 .num,.kpi .v,.delta,.cnt{font-variant-numeric:tabular-nums}
-@media(max-width:760px){.arealbl span{font-size:10px}.arealbl.sel span{font-size:12px}}
+@media(max-width:760px){.arealbl span{font-size:12px}.arealbl.sel span{font-size:12px}}
 .leaflet-container,.leaflet-container *,.leaflet-bar a{font-family:'Libre Franklin',sans-serif!important}
+/* larger click and touch area, same look */
+.lk,.link,.ln{position:relative}.lk::after,.link::after,.ln::after{content:"";position:absolute;inset:-4px}@media(pointer:coarse){.lk::after,.link::after,.ln::after{inset:-10px -4px}}
 /* Ribbon: one metric over time, see ribbon.js */
 .rb{--ink:var(--accent);--bg:var(--surface);container-type:inline-size;display:block;min-width:0;font-variant-numeric:tabular-nums}
 .rb-h{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 15px;flex-wrap:wrap;margin-bottom:22px}
