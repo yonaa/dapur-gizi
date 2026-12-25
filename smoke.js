@@ -60,7 +60,7 @@ await click($('[data-pop="role"]')); await click($('[data-role="mitra"]')); awai
 const pb = $('[data-po$=":Disetujui"]'); if (pb) { const pid = pb.dataset.po.split(':')[0]; await click(pb); ok(!$(`[data-po^="${pid}:"]`), 'po approved'); await click($('#undo')); ok($(`[data-po^="${pid}:"]`), 'po undo'); }
 ok($$('.dv li').length === 14, 'price vs contract for 14 foods');
 // finance and menu: no circular charts
-await go('keuangan'); ok($('.stack1') && $('.vbars .ref'), 'cost stack and limit line');
+await go('keuangan'); ok($('.stack1') && $('.rb path.rf') && !/NaN|undefined/.test($('.rb').outerHTML), 'cost stack and limit line');
 await go('menu'); ok($$('.wk .dy').length === 10 && $$('.tbl tbody tr').length === 5, 'menu two weeks, 5 levels');
 ok(!d.body.innerHTML.match(/<circle[^>]*class="(pie|donut)|conic-gradient/), 'no circular charts');
 // theme and reset

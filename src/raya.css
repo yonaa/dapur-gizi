@@ -36,14 +36,6 @@
 .sw.sk{background:var(--text);width:7px;height:7px}
 .find{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.find li{display:flex;gap:8px;align-items:flex-start;font-size:14px}.find .badge{flex:none}
 /* bars */
-.vbars{position:relative;display:flex;align-items:flex-end;gap:3px;height:var(--h);padding-bottom:22px;box-sizing:content-box}
-.vbars .vb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;position:relative}
-.vbars .vb i{display:block;width:100%;max-width:28px;background:var(--accent);border-radius:4px 4px 0 0;opacity:.85}.vbars .vb:hover i{opacity:1}
-.vbars .vb:last-child i{opacity:1}
-.vbars .vb small{position:absolute;bottom:-20px;font:10px 'Libre Franklin',sans-serif;color:var(--muted);white-space:nowrap}
-.vbars .vb:nth-child(odd) small{visibility:hidden}
-.vbars .ref{position:absolute;left:0;right:0;border-top:2px dashed var(--h-red);margin-bottom:22px;z-index:1;pointer-events:none}
-@media(max-width:760px){.vbars .vb small{display:none}}
 .ub{display:inline-block;width:90px;height:7px;border-radius:4px;background:var(--track);vertical-align:middle;overflow:hidden}.ub i{display:block;height:100%;background:var(--accent)}.ub i.low,.bars i.low{background:var(--h-orange)}
 .cost{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}.cost li{display:grid;grid-template-columns:minmax(120px,1.2fr) 1fr auto;gap:10px;align-items:center;font-size:14px}
 .bars{height:8px;border-radius:4px;background:var(--track);overflow:hidden}.bars i{display:block;height:100%;background:var(--accent)}
@@ -77,7 +69,6 @@ textarea{width:100%;box-sizing:border-box;font:inherit;background:var(--canvas);
   .dv li{grid-template-columns:1fr 48px}.dv .dvb{grid-column:1/-1;order:3}
 }
 .kpi .delta{display:inline-block;width:auto}.kpi .x{display:block}
-.vbars{margin-top:18px}
 .num,.kpi .v,.delta,.cnt{font-variant-numeric:tabular-nums}
 @media(max-width:760px){.arealbl span{font-size:10px}.arealbl.sel span{font-size:12px}}
 .leaflet-container,.leaflet-container *,.leaflet-bar a{font-family:'Libre Franklin',sans-serif!important}
