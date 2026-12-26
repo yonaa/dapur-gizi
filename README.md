@@ -1,6 +1,6 @@
 # Dapur Raya
 
-Clickable operations dashboard for a large catering company, in Indonesian. **Kalandra Boga** runs 22 kitchens that cook for offices, factories, project sites, clinics and hospitals.
+Clickable operations dashboard for a large catering company, in English and Indonesian. **Kalandra Boga** runs 22 kitchens that cook for offices, factories, project sites, clinics and hospitals.
 
 **Data demo: the company, areas, kitchens, partners, clients, suppliers, people and every number are fictional. The map is a generated fictional island, not a real place.**
 
@@ -34,11 +34,16 @@ Switch role from the top-right menu. Each role sees its own scope and can only d
 
 Changes are kept in the browser and every change can be undone.
 
+## Languages
+
+EN / ID buttons in the top bar and on the introduction page. The choice is kept in `tb-lang`, shared with the other demos; the start language is Indonesian. The app and its data are written in Indonesian; `src/en.js` translates text as it appears on the page.
+
 ## Build and test
 
 ```sh
 ./build.sh        # writes the introduction (index.html) and the demo (demo/index.html)
 node smoke.js     # jsdom checks (needs jsdom; set JSDOM_PATH)
+PLAYWRIGHT=/folder/with/playwright node bahasa.mjs   # opens everything in English in Chrome, fails on untranslated text
 ```
 
 ## Spacing

@@ -74,3 +74,8 @@ textarea{width:100%;box-sizing:border-box;font:inherit;background:var(--canvas);
 .leaflet-container,.leaflet-container *,.leaflet-bar a{font-family:'Libre Franklin',sans-serif!important}
 /* larger click and touch area, same look */
 .lk,.link,.ln{position:relative}.lk::after,.link::after,.ln::after{content:"";position:absolute;inset:-4px}@media(pointer:coarse){.lk::after,.link::after,.ln::after{inset:-10px -4px}}
+/* language switch; on a phone the role button shows initials only */
+#top .bhs{padding:2px}.bhs button{min-width:40px;padding:0 8px}@media(max-width:480px){.bhs button{min-width:36px;padding:0 6px}#top .who{display:none}}
+#top:has(.pop){z-index:21} /* open role menu above the tab bar */
+.gantt>*{flex-shrink:0}
+@media(max-width:700px){.gx span:first-child{transform:none}.gx span:last-child{transform:translateX(-100%)}}

@@ -49,6 +49,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -61,8 +62,8 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
     rules.forEach(r => { r.media.mediaText = m; });
     document.querySelectorAll('picture source').forEach(s => { if (s.media !== m) s.media = m; });
     const b = document.getElementById('th'); if (!b) return;
-    if (b.dataset.l === String(light())) return; b.dataset.l = light();
-    b.setAttribute('aria-label', light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
+    const k = light() + document.documentElement.lang; if (b.dataset.l === k) return; b.dataset.l = k;
+    b.setAttribute('aria-label', document.documentElement.lang === 'en' ? `Switch to ${light() ? 'dark' : 'light'} mode` : light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
     b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light() ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'}</svg>`;
   };
   set();
@@ -70,17 +71,17 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   addEventListener('DOMContentLoaded', () => { set(); document.getElementById('th').onclick = () => { now = light() ? 'dark' : 'light'; try { localStorage.setItem(K, now); } catch { } set(); }; });
   addEventListener('pageshow', e => { if (e.persisted) { now = saved(); set(); } });
   addEventListener('storage', e => { if (e.key === K) { now = saved(); set(); } });
-  os.addEventListener('change', set);
+  os.addEventListener('change', set); new MutationObserver(set).observe(document.documentElement, { attributeFilter: ['lang'] });
 })();
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><i></i>Dapur Raya</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><i></i>Dapur Raya</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Tahu dapur mana yang bermasalah sebelum pelanggan menelepon</h1>
   <p class="lead">Untuk perusahaan katering dengan banyak dapur. Pengiriman, keamanan pangan, keluhan, dan biaya per porsi terkumpul di satu layar.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar.</span></div>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.</span></div>
   <picture><source srcset="img/peta-light.webp" media="(prefers-color-scheme:light)"><img src="img/peta-dark.webp" width="1984" height="1312" alt="Halaman ringkasan: angka utama hari ini, peta dapur menurut status, dan daftar dapur yang perlu perhatian"></picture>
 </div>
 <section class="w">
@@ -109,5 +110,52 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, klien, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "Dapur Raya · semua dapur katering dalam satu layar": "Dapur Raya · every catering kitchen on one screen",
+ "Buka demo": "Open the demo",
+ "Tahu dapur mana yang bermasalah sebelum pelanggan menelepon": "Know which kitchen has a problem before the customer calls",
+ "Untuk perusahaan katering dengan banyak dapur. Pengiriman, keamanan pangan, keluhan, dan biaya per porsi terkumpul di satu layar.": "For catering companies with many kitchens. Deliveries, food safety, complaints and cost per portion come together on one screen.",
+ "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.",
+ "Halaman ringkasan: angka utama hari ini, peta dapur menurut status, dan daftar dapur yang perlu perhatian": "Overview page: today’s main figures, a map of kitchens by status, and a list of kitchens that need attention",
+ "Tiga hal yang biasanya terlambat diketahui": "Three things people usually find out too late",
+ "Makanan datang terlambat atau dingin": "Food arrives late or cold",
+ "Setiap perjalanan dibandingkan dengan batas jam tiba dan suhu aman. Yang bermasalah tampil lebih dulu, jadi tim bisa menghubungi klien sebelum jam makan.": "Every trip is compared with the arrival limit and the safe temperature. Problem trips are shown first, so the team can contact the client before mealtime.",
+ "Halaman pengiriman: garis waktu tiap perjalanan dengan batas tiba 11:30 dan suhu saat tiba": "Deliveries page: a timeline of each trip with the 11:30 arrival limit and the temperature on arrival",
+ "Keluhan berhenti di grup chat": "Complaints get stuck in a group chat",
+ "Setiap laporan punya tingkat, status, dan catatan tindakan. Terlihat jelas mana yang belum ditangani, di dapur mana, dan untuk klien siapa.": "Every report has a severity, a status and notes on what was done. You can see which ones nobody has handled yet, in which kitchen, and for which client.",
+ "Halaman insiden: daftar laporan dengan tingkat, status, lokasi, dan tanggal": "Incidents page: a list of reports with severity, status, location and date",
+ "Margin baru terlihat di akhir bulan": "Margins only show at the end of the month",
+ "Biaya per porsi dan margin kotor dihitung per hari dan per dapur. Dapur yang mendekati batas biaya bisa dibahas pekan ini juga.": "Cost per portion and gross margin are worked out per day and per kitchen. You can discuss a kitchen that is close to its cost limit this week.",
+ "Halaman keuangan: biaya per porsi, margin kotor, dan realisasi anggaran tiap dapur": "Finance page: cost per portion, gross margin, and actual spending for each kitchen",
+ "Setiap orang melihat bagiannya": "Everyone sees their own part",
+ "Direktur operasional": "Operations director",
+ "Semua area dan dapur, dan mana yang perlu dibahas hari ini.": "All areas and kitchens, and which ones to discuss today.",
+ "Manajer area dan keuangan": "Area and finance managers",
+ "Dapur di areanya, laporan yang perlu diperiksa, dan biayanya.": "The kitchens in their area, the reports to check, and the costs.",
+ "Kepala dapur dan tim": "Head of kitchen and team",
+ "Produksi, uji mutu, pengiriman, dan pesanan bahan di dapurnya sendiri.": "Production, quality tests, deliveries and ingredient orders in their own kitchen.",
+ "Coba ini di demo": "Try this in the demo",
+ "Ketuk satu area di peta": "Tap an area on the map",
+ "Klien dan rute kirim hari ini muncul. Garis merah berarti terlambat atau dingin.": "Clients and today’s delivery routes appear. A red line means late or cold.",
+ "Kembali ke Semua area, buka Insiden, lalu tangani satu": "Go back to All areas, open Incidents, then handle one",
+ "Tulis catatan tindakan, lalu buka lagi laporannya. Riwayatnya bertambah.": "Write what was done, then open the report again. Its history has a new entry.",
+ "Ganti peran di kanan atas": "Switch role at the top right",
+ "Lihat bagaimana tampilan dan tombolnya berubah untuk kepala dapur.": "See how the screen and buttons change for a head of kitchen.",
+ "Cocok untuk dapur Anda?": "Right for your kitchens?",
+ "Ini demo konsep. Data, area, peran, dan batasnya bisa disesuaikan dengan cara kerja perusahaan Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The data, areas, roles and limits can be adapted to how your company works. If something looks interesting or not quite right, reply to the person who sent you this link.",
+ "Perusahaan, orang, klien, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people, clients and all numbers on this page and in the demo are fictional."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, p.querySelector('source'), i.alt]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J;
+    G.forEach(([i, s, alt]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); });
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>
